@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Room | GrandStay</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html">Grand<span>Stay</span></a>
+      <button class="nav-toggle" type="button" aria-label="Open menu">Menu</button>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="rooms.html">Rooms</a>
+        <a class="active" href="booking.html">Book</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Reservation</p>
+      <h1>Book Your Stay</h1>
+      <p>Enter guest details. The total updates as you choose dates.</p>
+    </div>
+  </section>
+
+  <main class="container booking-layout">
+    <form id="booking-form" class="form-card">
+      <div class="form-grid">
+        <div>
+          <label for="guest-name">Guest name</label>
+          <input id="guest-name" name="guestName" type="text" required placeholder="Full name">
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="you@example.com">
+        </div>
+        <div>
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" required placeholder="10-digit mobile number">
+        </div>
+        <div>
+          <label for="guests">Number of guests</label>
+          <input id="guests" name="guests" type="number" min="1" max="4" value="1" required>
+        </div>
+        <div>
+          <label for="check-in">Check-in</label>
+          <input id="check-in" name="checkIn" type="date" required>
+        </div>
+        <div>
+          <label for="check-out">Check-out</label>
+          <input id="check-out" name="checkOut" type="date" required>
+        </div>
+        <div class="full">
+          <label for="selected-room">Selected room</label>
+          <select id="selected-room" name="roomId" required></select>
+        </div>
+      </div>
+      <button class="btn btn-primary" type="submit" style="margin-top: 20px;">Confirm Booking</button>
+    </form>
+
+    <aside class="summary-card">
+      <h2>Price summary</h2>
+      <div class="summary-row">
+        <span>Total nights</span>
+        <strong id="total-nights">0</strong>
+      </div>
+      <div class="summary-row total-row">
+        <span>Total amount</span>
+        <strong id="total-amount">₹0</strong>
+      </div>
+      <p class="amenities" style="margin-top: 16px;">Total = nightly rate × number of nights. Taxes are not included in this version.</p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>GrandStay</h3>
+        <p>Hotel Management and Room Booking System — B.Tech Web Development Project.</p>
+      </div>
+      <div>
+        <h3>Visit</h3>
+        <p>MG Road, Bengaluru<br>Front desk: 24 hours</p>
+      </div>
+      <div>
+        <h3>Links</h3>
+        <p><a href="rooms.html">Rooms</a><br><a href="booking.html">Book a stay</a><br><a href="admin.html">Admin</a></p>
+      </div>
+    </div>
+    <div class="container copyright">© 2026 GrandStay Hotels. Academic project.</div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

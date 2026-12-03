@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | GrandStay</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html">Grand<span>Stay</span></a>
+      <button class="nav-toggle" type="button" aria-label="Open menu">Menu</button>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="rooms.html">Rooms</a>
+        <a href="booking.html">Book</a>
+        <a class="active" href="admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="admin-login" class="container page login-panel">
+    <div class="form-card">
+      <p class="eyebrow">Demo access</p><h1>Admin Login</h1>
+      <p class="amenities">Use <strong>admin@grandstay.com</strong> and <strong>admin123</strong> for the college demo.</p>
+      <form id="login-form" style="margin-top: 18px;"><label for="admin-email">Email</label><input id="admin-email" type="email" required><label for="admin-password" style="margin-top: 12px;">Password</label><input id="admin-password" type="password" required><p id="login-message" class="form-message"></p><button class="btn btn-primary" type="submit">Open Dashboard</button></form>
+    </div>
+  </main>
+
+  <div id="admin-dashboard" class="admin-shell" hidden>
+    <aside class="sidebar">
+      <p class="eyebrow">Staff panel</p>
+      <h2 style="margin: 8px 0 18px;">Dashboard</h2>
+      <a class="active" href="#overview">Overview</a>
+      <a href="#rooms">Room management</a>
+      <a href="#bookings">Booking management</a>
+      <a href="index.html">Back to website</a>
+    </aside>
+
+    <main class="admin-main">
+      <section id="overview">
+        <h1>Admin Dashboard</h1>
+        <p>Live room, booking, and revenue data from MongoDB.</p>
+        <div class="stats-grid">
+          <article class="stat-card">
+            <h3>Total rooms</h3>
+            <p id="stat-rooms">0</p>
+          </article>
+          <article class="stat-card">
+            <h3>Available rooms</h3>
+            <p id="stat-available">0</p>
+          </article>
+          <article class="stat-card">
+            <h3>Total bookings</h3>
+            <p id="stat-bookings">0</p>
+          </article>
+          <article class="stat-card">
+            <h3>Revenue</h3>
+            <p id="stat-revenue">₹0</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="rooms">
+        <h2>Room management</h2>
+        <button id="new-room-button" class="btn btn-primary btn-sm" type="button">Add room</button>
+        <form id="room-form" class="form-card admin-form" hidden>
+          <h3 id="room-form-title">Add room</h3><input id="edit-room-id" type="hidden">
+          <div class="form-grid">
+            <div><label for="room-number">Room number</label><input id="room-number" required></div><div><label for="room-name">Room name</label><input id="room-name" required></div>
+            <div><label for="room-type">Type</label><select id="room-type"><option>Standard</option><option>Deluxe</option><option>Suite</option><option>Family</option></select></div><div><label for="room-price">Price per night</label><input id="room-price" type="number" min="0" required></div>
+            <div><label for="room-capacity">Capacity</label><input id="room-capacity" type="number" min="1" required></div><div><label for="room-status">Status</label><select id="room-status"><option value="available">available</option><option value="occupied">occupied</option><option value="maintenance">maintenance</option></select></div>
+            <div class="full"><label for="room-description">Description</label><textarea id="room-description" rows="2"></textarea></div><div class="full"><label for="room-amenities">Amenities (comma separated)</label><input id="room-amenities" placeholder="Wi-Fi, AC, TV"></div><div class="full"><label for="room-image">Image URL</label><input id="room-image" type="url" placeholder="https://..."></div>
+          </div><p id="room-message" class="form-message"></p><button class="btn btn-primary btn-sm" type="submit">Save room</button> <button id="cancel-room-button" class="btn btn-outline btn-sm" type="button">Cancel</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Price</th>
+                <th>Capacity</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="rooms-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="bookings">
+        <h2>Booking management</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Guest</th>
+                <th>Room</th>
+                <th>Dates</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Change status</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container copyright">© 2026 GrandStay Hotels. Admin preview — academic project.</div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

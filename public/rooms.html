@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rooms | GrandStay</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html">Grand<span>Stay</span></a>
+      <button class="nav-toggle" type="button" aria-label="Open menu">Menu</button>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a class="active" href="rooms.html">Rooms</a>
+        <a href="booking.html">Book</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Accommodation</p>
+      <h1>Browse Rooms</h1>
+      <p>Filter by name, type, or nightly rate to find the right stay.</p>
+    </div>
+  </section>
+
+  <main class="container page">
+    <div class="filters">
+      <div>
+        <label for="search">Search</label>
+        <input id="search" type="search" placeholder="Search by room name or type">
+      </div>
+      <div>
+        <label for="type-filter">Room type</label>
+        <select id="type-filter">
+          <option value="all">All types</option>
+          <option value="Standard">Standard</option>
+          <option value="Deluxe">Deluxe</option>
+          <option value="Family">Family</option>
+          <option value="Suite">Suite</option>
+        </select>
+      </div>
+      <div>
+        <label for="price-filter">Max price / night</label>
+        <select id="price-filter">
+          <option value="">Any price</option>
+          <option value="3000">Up to ₹3,000</option>
+          <option value="5000">Up to ₹5,000</option>
+          <option value="8000">Up to ₹8,000</option>
+          <option value="20000">Up to ₹20,000</option>
+        </select>
+      </div>
+    </div>
+    <p id="result-count" class="amenities"></p>
+    <div id="room-list" class="cards-grid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>GrandStay</h3>
+        <p>Hotel Management and Room Booking System — B.Tech Web Development Project.</p>
+      </div>
+      <div>
+        <h3>Visit</h3>
+        <p>MG Road, Bengaluru<br>Front desk: 24 hours</p>
+      </div>
+      <div>
+        <h3>Links</h3>
+        <p><a href="rooms.html">Rooms</a><br><a href="booking.html">Book a stay</a><br><a href="admin.html">Admin</a></p>
+      </div>
+    </div>
+    <div class="container copyright">© 2026 GrandStay Hotels. Academic project.</div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/rooms.js"></script>
+</body>
+</html>
